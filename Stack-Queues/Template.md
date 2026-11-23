@@ -1,10 +1,17 @@
 ## WHAT IS A STACK
-> A Linked List is a linear data structure that consists sequence of nodes. Each node consists two parts: Data & Next. The Data is the actual value and Next is a reference to subsequent node in the sequence.
+> It is a linear data structure that follows LIFO (Last In First Out) order for it's operation. There are two types of stacks - Fixed Size & Dynamic Size. The fixed size stack can cause Overflow or Underflow issues. It is achieved using arrays. The dynamic size array is achieved using Linked list or ArrayList.
+
+## REAL WORLD APPLICATION - STACK
+> 1. Undo & Redo operation is achieved using stack. Save action is put on to the stack and redo is done by popping out the last entry from stack.
+> 2. Function calls in Programming. A function call is pushed onto the stack and when the function finishes it is popped.
+> 3. Expression Evaluation. Stacks are used to evaluate mathematical expressions and convert infix expressions into postfix or prefix expressions.
+
+## QUESTIONS
+| Question | Level |
+|----------|-------|
+| [Valid Parentheses (20)](https://leetcode.com/problems/valid-parentheses/description/) | Easy |
 
 ## WHY IS A QUEUE 
 > Linked List data structure has a dynamic size. It can grow or shrink it's size as per requirement. Unlike Array which has a static size.
-
-## REAL WORLD APPLICATION - STACK
-
 
 ## REAL WORLD APPLICATION - QUEUE
