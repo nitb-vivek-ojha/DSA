@@ -11,6 +11,7 @@
 |----------|-------|
 | [Valid Parentheses (20)](https://leetcode.com/problems/valid-parentheses/description/) | Easy |
 | [Infix to Postfix](https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1) | Medium |
+| [Infix to Prefix](https://www.geeksforgeeks.org/problems/infix-to-prefix-notation/1) | Medium |
 
 ## WHAT IS A QUEUE 
 > Linked List data structure has a dynamic size. It can grow or shrink it's size as per requirement. Unlike Array which has a static size.
