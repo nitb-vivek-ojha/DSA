@@ -25,54 +25,12 @@ minimum = Y, newMinimum = X
 X < Y
 X - Y < 0
 2X - Y < X
+> Z = 2X - Y | push(Z) and update minimum
 
 minimum = X, newValue = Z (Z < X)
 2X - Z = Y (previousMinimum)
-
-class MinStack{
-    Stack<Integer> st;
-    int minimum;
-
-    public MinStack(){
-        st = new Stack<>();
-        minimum = Integer.MAX_VALUE;
-    }
-
-    public void push(int value){
-        if(st.isEmpty()){
-            st.push(value);
-            minimum = value;
-        }
-        else{
-            // if new minimum
-            if(value < minimum){
-                // push modified value
-                st.push(2*value - minimum);
-
-                // update minimun
-                minimum = value;
-            }
-            else st.push(value);
-        }
-    }
-
-    public int pop(){
-        if(st.peek() < minimum){
-            // save original value
-            int originalValue = minimum;
-
-            // previous minimum
-            minimum = 2*minimum - st.peek();
-
-            // remove modified value
-            st.pop();
-
-            return  originalValue;
-        }
-        
-        return st.pop();
-    }
-}
+> Condition: st.peek() < minimum
+> originalValue = minimum | minimum = 2X - st.peek() | return originalValue
 */
 
 ```
