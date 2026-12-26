@@ -12,6 +12,7 @@
 | [Valid Parentheses (20)](https://leetcode.com/problems/valid-parentheses/description/) | Easy |
 | [Infix to Postfix](https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1) | Medium |
 | [Infix to Prefix](https://www.geeksforgeeks.org/problems/infix-to-prefix-notation/1) | Medium |
+| [Next Greater Element](https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1) | Medium |
 
 
 ## PATTERN 1 
