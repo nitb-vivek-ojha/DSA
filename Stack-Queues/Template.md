@@ -13,28 +13,81 @@
 | [Infix to Postfix](https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1) | Medium |
 | [Infix to Prefix](https://www.geeksforgeeks.org/problems/infix-to-prefix-notation/1) | Medium |
 | [Next Greater Element](https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1) | Medium |
-| [Next Greater Element I (496)](https://leetcode.com/problems/next-greater-element-i/description/) | Medium |
+| [Next Greater Element I (496 )](https://leetcode.com/problems/next-greater-element-i/description/) | Medium |
 
+## PATTERN 1: MONOTONIC STACK
+> 1. (Next Greater Element) In this approach we iterate the array from the right end and push them in a stack.
+> 2. If an element is greater than the current peek of the stack, we perform pop operation until we find an element in stack which is greater than the current element.  
+> 3. For each iteration, the pair (current element & next greater element) can be stored in a map or an array.
 
-## PATTERN 1 
+```java
+class Solution{
+    public static void main(String[] args){
+        for(int index = arr.length-1;index>=0;index--){
+            if(st.isEmpty()){
+                st.push(arr[index]);
+                map.put(arr[index], -1);
+            }
+            else{
+                while(!st.isEmpty() && arr[index] >= st.peek()) st.pop();
+                map.put(arr[index], st.isEmpty() ? -1 : st.peek());
+                st.push(arr[index]);
+            }
+        }
+    }
+}
+```
+
+## PATTERN 2: MIN STACK
 > Min Stack
 ```java
 // Approach 1: Stack<List<Integer, Integer>> where first value is the element and second value is the minimum element.
 
-/* 
-Approach 2: Modifying the value
-minimum = Y, newMinimum = X
-X < Y
-X - Y < 0
-2X - Y < X
-> Z = 2X - Y | push(Z) and update minimum
+// Approach 2: Modifying the value
+class MinStack{
+    int minimum = Integer.MAX_VALUE;
+    Stack<Integer> st = new Stack<>();
+    
+    void push(int element){
+        if(st.isEmpty()){
+            st.push(element);
+            minimum = element;
+        }
+        else{
+            if(element < minimum){
+                // modify the element
+                /*
+                    minimum = X and element = Y (Y < X)
+                    > Y-X < 0
+                    > 2Y-X < Y
+                    > new minimum = Y and push Z (Z = 2Y-X)
+                */
+                st.push(2*element - minimum);
 
-minimum = X, newValue = Z (Z < X)
-2X - Z = Y (previousMinimum)
-> Condition: st.peek() < minimum
-> originalValue = minimum | minimum = 2X - st.peek() | return originalValue
-*/
+                // update the minimum
+                minimum = element;
+            }
+            else st.push(element);
+        }
+    }
 
+    int pop(){
+        if(st.peek() < minimum){
+            // top element is the previously pushed modified element Z and Z < Y (current minimum)
+            // Y or current minimum is the original element which was less than previous minimum
+
+            int originalElement = minimum;
+
+            // extract previous minimum (X)
+            // 2Y - Z : 2Y - (2Y - X)
+            minimum = 2*minimum - st.peek();
+
+            return originalElement;
+        }
+
+        return st.pop();
+    }
+}
 ```
 
 
