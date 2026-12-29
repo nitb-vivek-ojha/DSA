@@ -14,6 +14,7 @@
 | [Infix to Prefix](https://www.geeksforgeeks.org/problems/infix-to-prefix-notation/1) | Medium |
 | [Next Greater Element](https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1) | Medium |
 | [Next Greater Element I (496 )](https://leetcode.com/problems/next-greater-element-i/description/) | Medium |
+| [Next Greater Element II (496 )](https://leetcode.com/problems/next-greater-element-ii/description/) | Medium |
 
 ## PATTERN 1: MONOTONIC STACK
 > 1. (Next Greater Element) In this approach we iterate the array from the right end and push them in a stack.
